@@ -3,7 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,    initial-scale=1.0" />
-    <title>Эксперимент с Bootstrap</title>
+    <title>Bootstrap Lab-Alekseeva Firsova</title>
+    <h2 class="mb-4">Примеры Grid System</h2>
+<!-- Пример 1: Равные колонки -->
+<div class="row mb-4">
+<div class="col bg-primary text-white p-3 border">Колонка 1</div>
+<div class="col bg-secondary text-white p-3 border">Колонка 2</div>
+<div class="col bg-success text-white p-3 border">Колонка 3</div>
+</div>
+<!-- Пример 2: Фиксированная ширина -->
+<div class="row mb-4">
+<div class="col-4 bg-info text-white p-3 border">4 колонки</div>
+<div class="col-8 bg-warning text-dark p-3 border">8 колонок</div>
+</div>
+<!-- Пример 3: Адаптивные колонки -->
+<div class="row mb-4">
+<div class="col-12 col-md-6 col-lg-3 bg-danger text-white p-3 border mb-2">100% → 50% → 25%</div>
+<div class="col-12 col-md-6 col-lg-3 bg-primary text-white p-3 border mb-2">100% → 50% → 25%</div>
+<div class="col-12 col-md-6 col-lg-3 bg-success text-white p-3 border mb-2">100% → 50% → 25%</div>
+<div class="col-12 col-md-6 col-lg-3 bg-warning text-dark p-3 border mb-2">100% → 50% → 25%</div>
+</div>
+</div>
     <a href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"></a>
 
     <link
@@ -103,11 +123,102 @@ aria-label="Toggle navigation"
 </div>
 </div>
 </div>
-  
+  <!-- Секция с формой -->
+<div class="container my-5" id="contact">
+<div class="row justify-content-center">
+<div class="col-lg-6">
+<h2 class="text-center mb-4">Свяжитесь с нами</h2>
+<form id="contactForm" class="needs-validation" novalidate>
+<!-- Имя -->
+<div class="mb-3">
+<label for="name" class="form-label">Имя</label>
+<input
+type="text"
+class="form-control"
+id="name"
+placeholder="Введите ваше имя"
+required
+/>
+<div class="invalid-feedback">Пожалуйста, введите ваше имя</div>
+</div>
+<!-- Email -->
+<div class="mb-3">
+<label for="email" class="form-label">Email</label>
+<input
+type="email"
+class="form-control"
+id="email"
+placeholder="name@example.com"
+required
+/>
+<div class="invalid-feedback">
+Пожалуйста, введите корректный email
+</div>
+</div>
+<!-- Сообщение -->
+<div class="mb-3">
+<label for="message" class="form-label">Сообщение</label>
+<textarea
+class="form-control"
+id="message"
+rows="4"
+placeholder="Ваше сообщение"
+required
+></textarea>
+<div class="invalid-feedback">Пожалуйста, введите сообщение</div>
+</div>
+<!-- Checkbox -->
+<div class="mb-3 form-check">
+<input
+type="checkbox"
+class="form-check-input"
+id="agree"
+required
+/>
+<label class="form-check-label" for="agree">
+Я согласен с политикой конфиденциальности
+</label>
+<div class="invalid-feedback">
+Вы должны согласиться с условиями
+</div>
+</div>
+<!-- Кнопка отправки -->
+<div class="d-grid">
+<button type="submit" class="btn btn-primary btn-lg">
+Отправить сообщение
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
+    <script>
+// Валидация формы Bootstrap
+(function () {
+"use strict";
+const form = document.getElementById("contactForm");
+form.addEventListener(
+"submit",
+function (event) {
+if (!form.checkValidity()) {
+event.preventDefault();
+event.stopPropagation();
+} else {
+event.preventDefault();
+alert("Форма успешно отправлена!");
+form.reset();
+form.classList.remove("was-validated");
+}
+form.classList.add("was-validated");
+},
+false
+);
+})();
+</script>
   </body>
 </html>
